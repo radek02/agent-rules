@@ -2,6 +2,7 @@
 
 Personal Claude Code plugin. Its SessionStart hook prints `RULES.md` into every session.
 A UserPromptSubmit hook re-injects a one-line style reminder on every prompt, against drift in long sessions.
+A SubagentStart hook gives each subagent `RULES.md` (needs `jq`).
 Edit `RULES.md` to change the rules everywhere.
 
 - Local: `/plugin marketplace add radek02/claude-rules`, then `/plugin install my-rules@claude-rules`
