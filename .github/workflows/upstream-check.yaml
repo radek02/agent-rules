@@ -1,0 +1,49 @@
+name: upstream check
+
+# Monthly: compare caveman's ultracave skill with the baseline RULES.md was adapted from.
+# On change, open one issue with the diff. To accept: adapt RULES.md, then refresh upstream/.
+
+on:
+  schedule:
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  ultracave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Diff upstream against baseline
+        id: diff
+        run: |
+          curl -sfL https://raw.githubusercontent.com/JuliusBrussee/caveman/main/skills/ultracave/SKILL.md -o latest.md
+          if diff -u upstream/ultracave-SKILL.md latest.md > ultracave.diff; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open issue
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Upstream ultracave skill changed"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq length)
+          [ "$open" = "0" ] || { echo "Issue already open"; exit 0; }
+          {
+            echo "caveman's \`skills/ultracave/SKILL.md\` differs from \`upstream/ultracave-SKILL.md\` (baseline commit \`$(cat upstream/ultracave-SKILL.sha)\`)."
+            echo
+            echo "Review, port wanted changes into RULES.md, then replace the baseline file and its .sha."
+            echo
+            echo '```diff'
+            cat ultracave.diff
+            echo '```'
+          } > body.md
+          gh issue create --title "$title" --body-file body.md
