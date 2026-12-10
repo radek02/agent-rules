@@ -1,0 +1,8 @@
+{
+  "name": "claude-rules",
+  "description": "Personal Claude Code rules",
+  "owner": { "name": "radek02" },
+  "plugins": [
+    { "name": "my-rules", "description": "Personal rules injected into every Claude Code session", "version": "0.1.0", "source": "./" }
+  ]
+}
