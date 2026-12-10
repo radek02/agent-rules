@@ -11,7 +11,7 @@
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "echo 'Reply in ultracave style (RULES.md). Off only after user says \"normal mode\".'" }
+          { "type": "command", "command": "echo 'Ultracave style (RULES.md) everywhere: replies, PRs, issues, comments, commits, docs. Off only after user says \"normal mode\".'" }
         ]
       }
     ]
