@@ -1,18 +1,21 @@
-# claude-rules
+# agent-rules
 
-Personal Claude Code plugin. Its SessionStart hook prints `RULES.md` into every session.
-A UserPromptSubmit hook re-injects a one-line style reminder on every prompt, against drift in long sessions.
-A SubagentStart hook gives each subagent `RULES.md` (needs `jq`).
-Edit `RULES.md` to change the rules everywhere.
+Personal rules for coding agents. `RULES.md` is the single source: edit it to change the rules everywhere.
 
-- Local: `/plugin marketplace add radek02/claude-rules`, then `/plugin install my-rules@claude-rules`
-- Cloud (claude.ai/code): add this plugin to your claude.ai account
-- GitHub Actions (`anthropics/claude-code-action@v1`):
-  ```yaml
-  with:
-    plugin_marketplaces: https://github.com/radek02/claude-rules.git
-    plugins: my-rules@claude-rules
-  ```
+## Consumers
+
+- Any agent: fetch `https://raw.githubusercontent.com/radek02/agent-rules/main/RULES.md` and put it in the prompt.
+- Claude Code plugin (`.claude-plugin/`, `hooks/`): SessionStart hook prints `RULES.md` into every session.
+  UserPromptSubmit hook re-injects a one-line style reminder on every prompt, against drift in long sessions.
+  SubagentStart hook gives each subagent `RULES.md` (needs `jq`).
+  - Local: `/plugin marketplace add radek02/agent-rules`, then `/plugin install my-rules@agent-rules`
+  - Cloud: add this plugin to your account
+  - GitHub Actions (`anthropics/claude-code-action@v1`):
+    ```yaml
+    with:
+      plugin_marketplaces: https://github.com/radek02/agent-rules.git
+      plugins: my-rules@agent-rules
+    ```
 
 ## Upstream tracking
 
