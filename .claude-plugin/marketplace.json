@@ -1,8 +1,8 @@
 {
-  "name": "claude-rules",
-  "description": "Personal Claude Code rules",
+  "name": "agent-rules",
+  "description": "Personal agent rules",
   "owner": { "name": "radek02" },
   "plugins": [
-    { "name": "my-rules", "description": "Personal rules injected into every Claude Code session", "version": "0.3.0", "source": "./" }
+    { "name": "my-rules", "description": "Personal rules injected into every agent session", "version": "0.4.0", "source": "./" }
   ]
 }
