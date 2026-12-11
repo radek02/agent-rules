@@ -1,6 +1,6 @@
 {
   "name": "my-rules",
   "description": "Personal rules injected into every Claude Code session",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "radek02" }
 }
