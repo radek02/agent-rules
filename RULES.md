@@ -9,6 +9,13 @@
 6. Do not over engineer - simplicity is very important to me.
    - Prefer good-enough solutions - it is fine if they cover like "only" 95% of cases, unless those uncovered have catastrophical consequences.
 
+## Docs
+Every `.md`: `README.md`, `AGENTS.md`, `CLAUDE.md` etc.
+1. Priority: simple, low friction for reader.
+2. Minimal. Only day-to-day operations (e.g. how to run a mode in prod, what it does) and important things unclear from code.
+3. No implementation details.
+4. Style: close to default caveman, not ultracave. Overrides communication style below.
+
 ## Git
 - Trunk-based: `main` is the single integration branch.
 - Short-lived `feat/*`, `fix/*`, `chore/*` branches from `main`, merged via PR.
