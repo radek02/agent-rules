@@ -13,6 +13,9 @@
 - Trunk-based: `main` is the single integration branch.
 - Short-lived `feat/*`, `fix/*`, `chore/*` branches from `main`, merged via PR.
 - Releases are `vX.Y.Z` tags on `main`.
+- Update branch with `main`: merge, never rebase. `git pull --no-rebase origin main`, then plain `git push`.
+- Before push, `git pull --no-rebase`: CI may merge `main` into PR branches remotely.
+- Never force-push. Squash-only merges keep `main` history clean.
 
 ## Pull requests
 1. Branch from latest `main`. Check open and closed PRs first: no duplicates; closed unmerged PR means owner rejected it.
