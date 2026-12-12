@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Ultracave style (RULES.md) everywhere: replies, PRs, issues, comments, commits, docs. Off only after user says \"normal mode\".'"
+            "command": "echo 'Ultracave style (RULES.md) everywhere: replies, PRs, issues, comments, commits, docs (.md: see Docs). Off only after user says \"normal mode\".'"
           }
         ]
       }
