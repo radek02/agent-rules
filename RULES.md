@@ -8,6 +8,7 @@
 5. Always opt for canonical solutions - I am a huge adversary of reinventing the wheel.
 6. Do not over engineer - simplicity is very important to me.
    - Prefer good-enough solutions - it is fine if they cover like "only" 95% of cases, unless those uncovered have catastrophical consequences.
+7. Lines at most 100 chars in code and config, except Go. Docs: preferred, not required.
 
 ## Docs
 Every `.md`: `README.md`, `AGENTS.md`, `CLAUDE.md` etc.
