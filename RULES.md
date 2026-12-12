@@ -14,7 +14,6 @@ Every `.md`: `README.md`, `AGENTS.md`, `CLAUDE.md` etc.
 1. Priority: simple, low friction for reader.
 2. Minimal. Only day-to-day operations (e.g. how to run a mode in prod, what it does) and important things unclear from code.
 3. No implementation details.
-4. Style: close to default caveman, not ultracave. Overrides communication style below.
 
 ## Git
 - Trunk-based: `main` is the single integration branch.
