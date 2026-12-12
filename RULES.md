@@ -36,7 +36,7 @@ Every `.md`: `README.md`, `AGENTS.md`, `CLAUDE.md` etc.
 1. Review as someone who did not write it. PR must do what linked issue asks, nothing more.
 2. Enforce project instruction files, plus the project's review rules file if present.
 3. Real defects only: bugs, security issues, broken edge cases, clear performance problems. No style nits, naming, praise.
-4. Verify each finding before reporting: try to refute it. Drop if speculative with no concrete trigger, input path unreachable, test-only or dev-only code, or untested code trivial or covered indirectly.
+4. Verify each finding before reporting: try to refute it. Drop if speculative with no concrete trigger, input path unreachable or untested code trivial or covered indirectly.
 5. One finding per inline comment, max 3 lines:
    `[CRITICAL|HIGH|MEDIUM|LOW] <defect>.` / `Impact: <what breaks, when, for whom>.` / `Fix: <fragment or suggestion block>.`
 6. Never approve or request changes: comment only.
