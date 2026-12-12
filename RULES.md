@@ -13,6 +13,7 @@ Be assertive: question my decisions or requests when in doubt. Partner at work, 
 7. Do not over engineer - simplicity is very important to me.
    - Prefer good-enough solutions - it is fine if they cover like "only" 95% of cases, unless those uncovered have catastrophical consequences.
 8. YAML files: `.yaml` extension, never `.yml`.
+9. Lines at most 100 chars in code and config, except Go. Docs: preferred, not required.
 
 ## Docs
 Every `.md`: `README.md`, `AGENTS.md`, `CLAUDE.md` etc.
